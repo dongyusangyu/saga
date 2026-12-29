@@ -52,6 +52,17 @@ describe("DiceRoller — alwaysRevealed=true (historical turns)", () => {
     expect(screen.getByText(/11 \+ 3 − 5 =/)).toBeInTheDocument();
   });
 
+  it.each([
+    ["2d20kh1-3", "max(4, 16)", 13],
+    ["2d20kl1+-3", "min(4, 16)", 1],
+    ["2d20-3", "4 + 16", 17],
+  ] as const)("shows the dice operation for %s", (expression, operation, total) => {
+    const roll = makeRoll({ expression, rolls: [4, 16], modifier: 2, difficulty_draw: -5, total });
+    render(<DiceRoller rolls={{ "DEX save": roll }} alwaysRevealed />);
+    expect(screen.getByText(`${operation} + 2 − 5 =`)).toBeInTheDocument();
+    expect(screen.getByText(String(total))).toBeInTheDocument();
+  });
+
   it("shows Failure label on failed roll", () => {
     render(
       <DiceRoller

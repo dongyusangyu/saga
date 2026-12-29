@@ -48,6 +48,12 @@ function outcomeOf(result: DiceRollResult): DiceOutcome {
   return result.outcome ?? (result.success ? "full_success" : "hard_failure");
 }
 
+function formatRolls({ expression, rolls }: DiceRollResult): string {
+  if (/^2d\d+kh1\b/.test(expression)) return `max(${rolls.join(", ")})`;
+  if (/^2d\d+kl1\b/.test(expression)) return `min(${rolls.join(", ")})`;
+  return rolls.join(" + ");
+}
+
 /* Tier arc — all six outcomes visible as segments; the marker lands on the rolled tier */
 function TierArc({
   name,
@@ -172,7 +178,7 @@ function TierArc({
       {revealed && (
         <p className="mt-2.5 font-display text-[13px]" style={{ color: "var(--ink-secondary)" }}>
           <span style={{ color: "var(--ink-faded)" }}>
-            {result.rolls.join(" + ")}
+            {formatRolls(result)}
             {modifier}
             {draw} ={" "}
           </span>

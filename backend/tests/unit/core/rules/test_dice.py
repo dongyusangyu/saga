@@ -52,6 +52,11 @@ class TestRollDice:
 class TestAdvantage:
     """Test advantage/disadvantage rolling."""
 
+    @pytest.mark.parametrize(("modifier", "suffix"), [(-3, "-3"), (0, ""), (2, "+2")])
+    def test_expression_uses_a_single_sign(self, modifier: int, suffix: str) -> None:
+        assert roll_with_advantage(modifier=modifier).expression == f"2d20kh1{suffix}"
+        assert roll_with_disadvantage(modifier=modifier).expression == f"2d20kl1{suffix}"
+
     def test_advantage_rolls_two_dice(self):
         result = roll_with_advantage()
         assert len(result.rolls) == 2

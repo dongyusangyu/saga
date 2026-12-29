@@ -16,3 +16,4 @@ This log is curated by hand — it is not a dump of `git log`. Add entries under
 ### Highlights
 
 - [Gameplay] Fate interventions on Medium now restore 1 HP so a single fall cannot spend another intervention or kill you on the next turn. (@dongyusangyu)
+- [UI] Advantage and disadvantage rolls now show which die counts toward the total, and negative modifiers use a single minus sign. (@dongyusangyu)

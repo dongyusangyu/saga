@@ -96,7 +96,7 @@ def roll_with_advantage(sides: int = 20, modifier: int = 0) -> DiceResult:
     r2 = random.randint(1, sides)
     best = max(r1, r2)
     return DiceResult(
-        expression=f"2d{sides}kh1+{modifier}" if modifier else f"2d{sides}kh1",
+        expression=f"2d{sides}kh1{modifier:+d}" if modifier else f"2d{sides}kh1",
         rolls=[r1, r2],
         modifier=modifier,
         total=best + modifier,
@@ -110,7 +110,7 @@ def roll_with_disadvantage(sides: int = 20, modifier: int = 0) -> DiceResult:
     r2 = random.randint(1, sides)
     worst = min(r1, r2)
     return DiceResult(
-        expression=f"2d{sides}kl1+{modifier}" if modifier else f"2d{sides}kl1",
+        expression=f"2d{sides}kl1{modifier:+d}" if modifier else f"2d{sides}kl1",
         rolls=[r1, r2],
         modifier=modifier,
         total=worst + modifier,
