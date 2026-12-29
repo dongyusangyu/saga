@@ -25,6 +25,18 @@ class TestEasy:
 
 
 class TestMedium:
+    @pytest.mark.parametrize("lives", [3, 1])
+    def test_one_fall_only_spends_one_intervention(self, lives: int) -> None:
+        char = _char()
+        world = {"fate_interventions_left": lives}
+        saved = check_player_death(char, "medium", world)
+        assert saved.fate_interventions_remaining == lives - 1
+        world["fate_interventions_left"] = saved.fate_interventions_remaining
+
+        next_turn = check_player_death(char, "medium", world)
+        assert next_turn.action == "alive"
+        assert char["hp"] == {"current": 1, "max": 40}
+
     def test_fate_intervenes_while_lives_remain(self):
         result = check_player_death(_char(), "medium", {"fate_interventions_left": 3})
         assert result.is_dead is False

@@ -12,3 +12,7 @@ This log is curated by hand — it is not a dump of `git log`. Add entries under
 `[Unreleased]` is reset; this root file keeps only `[Unreleased]`.
 
 ## [Unreleased]
+
+### Highlights
+
+- [Gameplay] Fate interventions on Medium now restore 1 HP so a single fall cannot spend another intervention or kill you on the next turn. (@dongyusangyu)

@@ -64,6 +64,7 @@ def check_player_death(
         total = _fate_interventions()
         lives = world_state.get("fate_interventions_left", total)
         if lives > 0:
+            hp["current"] = 1
             used = total - lives + 1
             costs = {
                 1: "Minor cost: lose an item, gain a scar, or owe a debt.",
