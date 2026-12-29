@@ -12,3 +12,7 @@ This log is curated by hand — it is not a dump of `git log`. Add entries under
 `[Unreleased]` is reset; this root file keeps only `[Unreleased]`.
 
 ## [Unreleased]
+
+### Highlights
+
+- [Infra] SAGA now reads `saga.config.yaml` as UTF-8 even when Windows uses a different default encoding. (@dongyusangyu)

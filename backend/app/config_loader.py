@@ -14,5 +14,5 @@ _SAGA_CONFIG_PATH = Path(os.getenv("SAGA_CONFIG_PATH", str(_DEFAULT_PATH)))
 
 @lru_cache(maxsize=1)
 def load_saga_config() -> dict:
-    with open(_SAGA_CONFIG_PATH) as f:
+    with open(_SAGA_CONFIG_PATH, encoding="utf-8") as f:
         return yaml.safe_load(f)
